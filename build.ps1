@@ -37,11 +37,11 @@ try {
                "/external:I$QtRoot\include","/external:I$QtRoot\include\QtCore",
                "/external:I$QtRoot\include\QtGui","/external:I$QtRoot\include\QtWidgets")
     $libs = @("/link","/LIBPATH:$QtRoot\lib","Qt6Widgets.lib","Qt6Gui.lib","Qt6Core.lib",
-              "obs.lib","/OPT:REF","/OPT:ICF")
-    & cl.exe @flags /LD ..\src\recording-path-dock.cpp @libs obs-frontend-api.lib /OUT:recording-path-dock.dll
+              "obs.lib","Shell32.lib","Ole32.lib","User32.lib","Comctl32.lib","Uuid.lib","/OPT:REF","/OPT:ICF")
+    & cl.exe @flags /LD ..\src\recording-path-dock.cpp ..\src\shell-menu.cpp @libs obs-frontend-api.lib /OUT:recording-path-dock.dll
     if ($LASTEXITCODE) { throw "Could not build plugin" }
     if ($Test) {
-        & cl.exe @flags ..\tests\test.cpp @libs /OUT:test.exe
+        & cl.exe @flags ..\tests\test.cpp shell-menu.obj @libs /OUT:test.exe
         if ($LASTEXITCODE) { throw "Could not build tests" }
         & .\test.exe
         if ($LASTEXITCODE) { throw "Test failure: $LASTEXITCODE" }

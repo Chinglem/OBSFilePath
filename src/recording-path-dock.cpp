@@ -132,7 +132,7 @@ class PathPanel final : public QWidget {
         else if (!count)
             hint->setText("录制完成后，可从这里拖出文件");
         else
-            hint->setText(toggle->isChecked() ? "可拖到文件夹或其他应用，按 Ctrl 或 Shift 多选" : "点击展开文件列表");
+            hint->setText(toggle->isChecked() ? "右键打开文件菜单，拖动可导出，按 Ctrl 或 Shift 多选" : "点击展开文件列表");
     }
 
     static void fileChanged(void *data, calldata_t *params)
