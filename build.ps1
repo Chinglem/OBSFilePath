@@ -12,12 +12,15 @@ Push-Location $build
 try {
     # Generate x64 import libraries for the small C API surface used here.
     $obs = @("config_get_string","config_get_bool","config_set_string","config_set_bool",
-             "config_save_safe","config_remove_value","config_has_user_value")
+             "config_save_safe","config_remove_value","config_has_user_value","bfree",
+             "obs_output_get_signal_handler","obs_output_release","calldata_get_string",
+             "signal_handler_connect","signal_handler_disconnect")
     $frontend = @("obs_frontend_get_main_window","obs_frontend_add_dock_by_id",
                   "obs_frontend_add_event_callback","obs_frontend_get_profile_config",
                   "obs_frontend_get_user_config","obs_frontend_recording_active",
-                  "obs_frontend_replay_buffer_active")
-    if ($Test) { $obs += @("config_open","config_close","config_set_default_string") }
+                  "obs_frontend_replay_buffer_active","obs_frontend_get_recording_output",
+                  "obs_frontend_get_last_recording","obs_frontend_get_last_replay")
+    if ($Test) { $obs += @("config_open","config_close","config_set_default_string","bmemdup") }
     foreach ($name in @("obs","obs-frontend-api")) {
         $symbols = if ($name -eq "obs") { $obs } else { $frontend }
         @("LIBRARY $name.dll","EXPORTS") + $symbols | Set-Content "$name.def" -Encoding ascii
